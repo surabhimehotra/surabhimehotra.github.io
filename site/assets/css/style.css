@@ -1669,8 +1669,66 @@ body[data-cms-page="index"] #hero p {
   border-radius: 10px;
 }
 
-body[data-cms-page="publications"] #hero .large-screen-paragraph a {
+body[data-cms-page="publications"] #hero {
+  min-height: auto;
+  text-align: left;
+}
+
+.research-profiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 12px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.research-profiles li {
+  padding: 14px 16px;
+  border: 1px solid #749d98;
+  border-radius: 8px;
+  background: var(--dark-teal);
   color: #fff;
+}
+
+.research-profiles a {
+  display: block;
+  margin-top: 4px;
+  color: #fff;
+  font-size: 0.875rem;
   text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.publication-list .resume-item {
+  margin: 0 0 16px;
+  padding: clamp(16px, 3vw, 26px);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--teal);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.publication-list .resume-item::before {
+  content: none;
+}
+
+.publication-list .resume-item h3 {
+  color: var(--deep-teal);
+  font-size: clamp(1.025rem, 1.5vw, 1.25rem);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.publication-list .resume-item p {
+  margin-bottom: 0;
+}
+
+.publication-list .resume-item a {
+  display: block;
+  margin-top: 6px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
   overflow-wrap: anywhere;
 }
