@@ -3,7 +3,7 @@ import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 const output = new URL('../dist/', import.meta.url);
 const contentApi = 'https://surabhimehrotra.vercel.app/api/content';
 const dataDirectory = new URL('content/', output);
-const pages = (await readdir(output)).filter(file => file.endsWith('.html'));
+const pages = (await readdir(output)).filter(file => file.endsWith('.html') && !/^google[0-9a-f]+\.html$/i.test(file));
 await mkdir(dataDirectory, { recursive: true });
 
 async function readPublishedContent(slug) {

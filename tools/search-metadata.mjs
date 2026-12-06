@@ -8,7 +8,7 @@ export async function writeSearchMetadata(output) {
     throw new Error('PORTFOLIO_SITE_URL must be an HTTPS origin without a path, port or credentials.');
   }
 
-  const files = (await readdir(output)).filter(file => file.endsWith('.html')).sort();
+  const files = (await readdir(output)).filter(file => file.endsWith('.html') && !/^google[0-9a-f]+\.html$/i.test(file)).sort();
   const locations = [];
   for (const file of files) {
     const page = new URL(file, output);
