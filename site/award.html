@@ -23,7 +23,7 @@
   <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"></noscript>
 
   <!-- Template Main CSS File -->
-  <link href="assets/css/style.css" rel="stylesheet">
+  <link href="assets/css/style.css?v=awards-1" rel="stylesheet">
 
   <!-- =======================================================
   * Template Name: iPortfolio
@@ -284,12 +284,12 @@
 
       <nav id="navbar" class="nav-menu navbar">
         <ul>
-          <li><a href="index.html" class="nav-link scrollto active" data-cms-url="field6"><i class="fa-solid fa-house" style="padding-right: 11px;"></i><span><!--cms:field5-->Home</span></a></li>
+          <li><a href="index.html" class="nav-link scrollto" data-cms-url="field6"><i class="fa-solid fa-house" style="padding-right: 11px;"></i><span><!--cms:field5-->Home</span></a></li>
           <li><a href="index.html" class="nav-link scrollto" data-cms-url="field8"><i class="fa-solid fa-user" style="padding-right: 18px;"></i> <span><!--cms:field7-->Profile</span></a></li>
           <li><a href="education.html" class="nav-link scrollto" data-cms-url="field10"><i class="fa-solid fa-graduation-cap"></i> <span><!--cms:field9-->Education</span></a></li>
           <li><a href="experience.html" class="nav-link scrollto" data-cms-url="field12"><i class="fa-solid fa-briefcase" style="padding-right: 14px;"></i> <span><!--cms:field11-->Work experience</span></a></li>
           <li><a href="publications.html" class="nav-link scrollto" data-cms-url="field14"><i class="fa-brands fa-researchgate" style="padding-right: 19px;"></i> <span><!--cms:field13-->Publications</span></a></li>
-          <li><a href="award.html" class="nav-link scrollto" data-cms-url="field16"><i class="fa-solid fa-award" style="padding-right: 21px;"></i><span><!--cms:field15-->Achievement &amp; Awards</span></a></li>
+          <li><a href="award.html" class="nav-link scrollto active" aria-current="page" data-cms-url="field16"><i class="fa-solid fa-award" style="padding-right: 21px;"></i><span><!--cms:field15-->Achievement &amp; Awards</span></a></li>
 
           <!-- <li><a href="about.html" class="nav-link scrollto"><i class="fa-regular fa-address-card"></i></i> <span>About</span></a>
           </li> -->
@@ -328,47 +328,21 @@
     </div>
   </section><!-- End Hero -->
   <main id="main">
-    <!-- ======= Resume Section ======= -->
-    <section id="about" class="resume" style="background-color:var(--paper);">
-      <div class="container" data-aos="fade-up">
-
-        <!-- <div class="section-title">
-          <h2>Education :</h2>
-         
-        </div> -->
-
-        <div class="row">
-          <div class="col-lg-12">   
-            <!-- <h3 class="resume-title">Awards and other Attainments:</h3>          -->
-            <div class="resume-item">
-              <h6><!--cms:field30-->Expert member in National Wetland Committee, Ministry of Environment, Forest and Climate Change
-                (MoEFCC)</h6>
-            </div>
-            <div class="resume-item">
-              <h6><!--cms:field31-->Member of Expert Advisory Committee as Livelihood expert for Loktak Development Authority (LDA)
-                Manipur, India)</h6>
-            </div>
-            <div class="resume-item">
-              <h6><!--cms:field32-->Japan Prize at International conference on urban climate, New York, USA, 2018 for the Best paper
-                presentation
-              </h6>
-            </div>
-            <div class="resume-item">
-              <h6><!--cms:field33-->Vastu Shilpa Excellence Award for Best Thesis in Environmental Planning, 2001, CEPT, Ahmedabad,
-                India</h6>
-            </div>
-            <div class="resume-item">
-              <h6><!--cms:field34-->Young researcher Travel grant for International Conference on Urban Climate (ICUC11)</h6>
-            </div>
-            <div class="resume-item">
-                <h6><!--cms:field35-->Awarded Graduate Aptitude Test for Engineering (GATE) scholarship, year 2000</h6>
-              </div>
-          </div>
-          
+    <section class="awards-section" aria-labelledby="awards-heading">
+      <div class="container">
+        <div class="section-title">
+          <h2 id="awards-heading">Awards and other Attainments</h2>
         </div>
-
+        <ul class="awards-list" role="list">
+          <li><!--cms:field30-->Expert member in National Wetland Committee, Ministry of Environment, Forest and Climate Change (MoEFCC)</li>
+          <li><!--cms:field31-->Member of Expert Advisory Committee as Livelihood expert for Loktak Development Authority (LDA) Manipur, India)</li>
+          <li><!--cms:field32-->Japan Prize at International conference on urban climate, New York, USA, 2018 for the Best paper presentation</li>
+          <li><!--cms:field33-->Vastu Shilpa Excellence Award for Best Thesis in Environmental Planning, 2001, CEPT, Ahmedabad, India</li>
+          <li><!--cms:field34-->Young researcher Travel grant for International Conference on Urban Climate (ICUC11)</li>
+          <li><!--cms:field35-->Awarded Graduate Aptitude Test for Engineering (GATE) scholarship, year 2000</li>
+        </ul>
       </div>
-    </section><!-- End Resume Section -->
+    </section>
   <div data-cms-entries=""></div></main><!-- End #main -->
 
   <!-- ======= Footer ======= -->

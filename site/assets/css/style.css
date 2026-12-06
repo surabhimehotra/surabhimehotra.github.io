@@ -1732,3 +1732,29 @@ body[data-cms-page="publications"] #hero {
   text-underline-offset: 3px;
   overflow-wrap: anywhere;
 }
+
+body[data-cms-page="award"] #hero {
+  min-height: clamp(180px, 30vh, 310px);
+}
+
+.awards-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.awards-list > li {
+  padding: clamp(16px, 2.5vw, 26px);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--teal);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--deep-teal);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
