@@ -1,6 +1,6 @@
 import { readFile, readdir, writeFile } from 'node:fs/promises';
 
-const currentProductionUrl = 'https://surabhimehrotra.vercel.app';
+const currentProductionUrl = 'https://surabhimehotra.github.io';
 
 export async function writeSearchMetadata(output) {
   const configuredUrl = new URL(process.env.PORTFOLIO_SITE_URL || currentProductionUrl);
@@ -15,7 +15,28 @@ export async function writeSearchMetadata(output) {
     const canonical = new URL(file === 'index.html' ? '/' : '/' + file, configuredUrl).href;
     const html = await readFile(page, 'utf8');
     if (!html.includes('</head>')) throw new Error('Cannot add metadata to ' + file);
-    await writeFile(page, html.replace('</head>', '  <link rel="canonical" href="' + canonical + '">\n</head>'));
+    const metadata = ['  <link rel="canonical" href="' + canonical + '">'];
+    if (file === 'index.html') {
+      const profile = {
+        '@context': 'https://schema.org',
+        '@type': 'ProfilePage',
+        url: canonical,
+        mainEntity: {
+          '@type': 'Person',
+          name: 'Dr. Surabhi Mehrotra',
+          url: canonical,
+          jobTitle: 'Assistant Professor',
+          worksFor: { '@type': 'CollegeOrUniversity', name: 'MANIT Bhopal' },
+          sameAs: [
+            'https://www.manit.ac.in/content/prof-surabhi-mehrotra',
+            'https://orcid.org/0000-0002-6301-6603',
+            'https://scholar.google.com/citations?user=bulABIIAAAAJ'
+          ]
+        }
+      };
+      metadata.push('  <script type="application/ld+json">' + JSON.stringify(profile) + '</script>');
+    }
+    await writeFile(page, html.replace('</head>', metadata.join('\n') + '\n</head>'));
     locations.push('  <url><loc>' + canonical + '</loc></url>');
   }
 
