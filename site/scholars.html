@@ -23,7 +23,7 @@
   <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"></noscript>
 
   <!-- Template Main CSS File -->
-  <link href="assets/css/style.css" rel="stylesheet">
+  <link href="assets/css/style.css?v=scholars-2" rel="stylesheet">
 
   <!-- =======================================================
   * Template Name: iPortfolio
@@ -284,7 +284,7 @@
 
       <nav id="navbar" class="nav-menu navbar">
         <ul>
-          <li><a href="index.html" class="nav-link scrollto active" data-cms-url="field6"><i class="fa-solid fa-house" style="padding-right: 11px;"></i><span><!--cms:field5-->Home</span></a></li>
+          <li><a href="index.html" class="nav-link scrollto" data-cms-url="field6"><i class="fa-solid fa-house" style="padding-right: 11px;"></i><span><!--cms:field5-->Home</span></a></li>
           <li><a href="index.html" class="nav-link scrollto" data-cms-url="field8"><i class="fa-solid fa-user" style="padding-right: 18px;"></i> <span><!--cms:field7-->Profile</span></a></li>
           <li><a href="education.html" class="nav-link scrollto" data-cms-url="field10"><i class="fa-solid fa-graduation-cap"></i> <span><!--cms:field9-->Education</span></a></li>
           <li><a href="experience.html" class="nav-link scrollto" data-cms-url="field12"><i class="fa-solid fa-briefcase" style="padding-right: 14px;"></i> <span><!--cms:field11-->Work experience</span></a></li>
@@ -294,7 +294,7 @@
           <!-- <li><a href="about.html" class="nav-link scrollto"><i class="fa-regular fa-address-card"></i></i> <span>About</span></a>
           </li> -->
           <li class="nav-item dropdown scrollto">
-            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false" data-cms-url="field18">
+            <a class="nav-link dropdown-toggle active" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false" data-cms-url="field18">
                 <i class="bx bx-menu" style="padding-right: 15px;"></i> <span><!--cms:field17-->Current Scholars</span>
             </a>
             <ul class="dropdown-menu scrollto" aria-labelledby="navbarDropdown">
@@ -322,7 +322,11 @@
   <section id="hero" class="d-flex flex-column justify-content-center align-items-center">
     <div class="hero-container" data-aos="fade-in">
       <h1 class="large-screen-header"><!--cms:field29-->Current Scholars</h1>
-      <!-- <p><span class="typed" data-typed-items=""></span></p> -->
+      <nav class="scholar-jump" aria-label="Scholar groups">
+        <a href="#scholarsphd">PhD Scholars</a>
+        <a href="#scholarspg">PG Scholars</a>
+        <a href="#scholarsug">UG Scholars</a>
+      </nav>
     </div>
   </section><!-- End Hero -->
   <main id="main">
@@ -332,41 +336,38 @@
         <div class="section-title">
             <h2><!--cms:field30-->PhD Scholars</h2>
           </div>
-        <div class="row">
-          <div class="col-lg-4 col-md-6 d-flex align-items-stretch" data-aos="zoom-in" data-aos-delay="100">
+        <div class="scholar-grid">
+          <div class="scholar-grid-item">
             <div class="icon-box iconbox-blue">
               <div class="icon">
                 <img src="assets/img/Current Scholars/Rakesh Mistry.jpg" style="width: 140px; height:150px;border-radius: 8px;" alt="" data-cms-image="field31" decoding="async" loading="lazy">
               </div>
-              <h4><a href=""><!--cms:field32-->Rakesh Mistry</a></h4>
+              <h3><!--cms:field32-->Rakesh Mistry</h3>
               <p><!--cms:field33-->Research Title: Thermal Variability in Residential Neighbourhood: A Parametric Study in
                 Composite Climate</p>
-                <br>
-              <a href="https://www.linkedin.com/in/rakesh-mistry-854722227/" class="linkedin" data-cms-url="field34"><i class="bi bi-linkedin"></i></a>
+              <a href="https://www.linkedin.com/in/rakesh-mistry-854722227/" class="linkedin" aria-label="LinkedIn" data-cms-url="field34"><i class="bi bi-linkedin" aria-hidden="true"></i>LinkedIn</a>
             </div>
           </div>
     
-          <div class="col-lg-4 col-md-6 d-flex align-items-stretch mt-4 mt-md-0" data-aos="zoom-in" data-aos-delay="200">
+          <div class="scholar-grid-item">
             <div class="icon-box iconbox-blue">
               <div class="icon">
                 <img src="assets/img/Current Scholars/Akansha Shrivastava.jpeg" style="width: 150px; height:150px;border-radius: 8px;" alt="" data-cms-image="field35" decoding="async" loading="lazy">
               </div>
-              <h4><a href=""><!--cms:field36-->Akansha Shrivastava</a></h4>
+              <h3><!--cms:field36-->Akansha Shrivastava</h3>
               <p><!--cms:field37-->Research Title: ROS Opportunities for Adolescents and it's association to their Physical and
                 Mental Health</p>
-                <br>
-              <a href="#" class="linkedin" data-cms-url="field38"><i class="bi bi-linkedin"></i></a>
+              <a href="#" class="linkedin" aria-label="LinkedIn" data-cms-url="field38"><i class="bi bi-linkedin" aria-hidden="true"></i>LinkedIn</a>
             </div>
           </div>
-          <div class="col-lg-4 col-md-6 d-flex align-items-stretch mt-4 mt-lg-0" data-aos="zoom-in" data-aos-delay="300">
+          <div class="scholar-grid-item">
             <div class="icon-box iconbox-blue">
               <div class="icon">
                 <img src="assets/img/Current Scholars/Nirupam Das.jpeg" style="width: 150px; height:150px;border-radius: 8px;" alt="" data-cms-image="field39" decoding="async" loading="lazy">
               </div>
-              <h4><a href=""><!--cms:field40-->Nirupam Das</a></h4>
+              <h3><!--cms:field40-->Nirupam Das</h3>
               <p><!--cms:field41-->Research Title: Urban Wetland Protection Framework for Resilient Planning</p>
-              <br><br>
-              <a href="https://www.linkedin.com/in/nirupam-das-689738260/" class="linkedin" data-cms-url="field42"><i class="bi bi-linkedin"></i></a>
+              <a href="https://www.linkedin.com/in/nirupam-das-689738260/" class="linkedin" aria-label="LinkedIn" data-cms-url="field42"><i class="bi bi-linkedin" aria-hidden="true"></i>LinkedIn</a>
             </div>
           </div>
       </div>
@@ -378,16 +379,15 @@
           <h2><!--cms:field43-->PG Scholars</h2>
         </div>
     
-        <div class="row">
-          <div class="col-lg-4 col-md-6 d-flex align-items-stretch" data-aos="zoom-in" data-aos-delay="100">
+        <div class="scholar-grid">
+          <div class="scholar-grid-item">
             <div class="icon-box iconbox-blue">
               <div class="icon">
                 <img src="assets/img/Current Scholars/Aman Sharma.jpeg" style="width: 150px; height:150px;border-radius: 8px;" alt="" data-cms-image="field44" decoding="async" loading="lazy">
               </div>
-              <h4><a href=""><!--cms:field45-->Aman Sharma</a></h4>
+              <h3><!--cms:field45-->Aman Sharma</h3>
               <p><!--cms:field46-->Research Title: A conceptual framework for smart housing in India: A case study of Bhopal</p>
-              <br>
-              <a href="https://www.linkedin.com/in/ar-aman-sharma-3699b314a/" class="linkedin" data-cms-url="field47"><i class="bi bi-linkedin"></i></a>
+              <a href="https://www.linkedin.com/in/ar-aman-sharma-3699b314a/" class="linkedin" aria-label="LinkedIn" data-cms-url="field47"><i class="bi bi-linkedin" aria-hidden="true"></i>LinkedIn</a>
             </div>
           </div>
     
@@ -401,30 +401,28 @@
           <h2><!--cms:field48-->UG Scholars</h2>
         </div>
     
-        <div class="row">
-          <div class="col-lg-4 col-md-6 d-flex align-items-stretch" data-aos="zoom-in" data-aos-delay="100">
+        <div class="scholar-grid">
+          <div class="scholar-grid-item">
             <div class="icon-box iconbox-blue">
               <div class="icon">
                 <img src="assets/img/Current Scholars/Abhishek Sah.jpeg" style="width: 129px; height:150px;border-radius: 8px;" alt="" data-cms-image="field49" decoding="async" loading="lazy">
               </div>
-              <h4><a href=""><!--cms:field50-->Abhishek Sah</a></h4>
+              <h3><!--cms:field50-->Abhishek Sah</h3>
               <p><!--cms:field51-->Research Title: Integrating Lingering Factor to promote Inclusive Urban Public Place: A Case of
                 Upper Lake Bhopal</p>
-                <br>
-              <a href="https://www.linkedin.com/in/abhishek-sah-1a9858202/" class="linkedin" data-cms-url="field52"><i class="bi bi-linkedin"></i></a>
+              <a href="https://www.linkedin.com/in/abhishek-sah-1a9858202/" class="linkedin" aria-label="LinkedIn" data-cms-url="field52"><i class="bi bi-linkedin" aria-hidden="true"></i>LinkedIn</a>
             </div>
           </div>
     
-          <div class="col-lg-4 col-md-6 d-flex align-items-stretch mt-4 mt-md-0" data-aos="zoom-in" data-aos-delay="200">
+          <div class="scholar-grid-item">
             <div class="icon-box iconbox-blue">
               <div class="icon">
                 <img src="assets/img/Current Scholars/Vibhor Bhardwaj.jpg" style="width: 135px; height:150px;border-radius: 8px;" alt="" data-cms-image="field53" decoding="async" loading="lazy">
               </div>
-              <h4><a href=""><!--cms:field54-->Vibhor Bhardwaj</a></h4>
+              <h3><!--cms:field54-->Vibhor Bhardwaj</h3>
               <p><!--cms:field55-->Research Title: Restoration of Deteriorating Heritage through Tourism Planning: A Case Study
                 of Gwalior, Madhya Pradesh</p>
-                <br>
-              <a href="https://www.linkedin.com/in/vibhor-bhardwaj-a63b15244/" class="linkedin" data-cms-url="field56"><i class="bi bi-linkedin"></i></a>
+              <a href="https://www.linkedin.com/in/vibhor-bhardwaj-a63b15244/" class="linkedin" aria-label="LinkedIn" data-cms-url="field56"><i class="bi bi-linkedin" aria-hidden="true"></i>LinkedIn</a>
             </div>
           </div>
       </div>

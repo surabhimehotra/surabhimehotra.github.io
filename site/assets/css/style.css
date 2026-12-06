@@ -1758,3 +1758,106 @@ body[data-cms-page="award"] #hero {
   line-height: 1.55;
   overflow-wrap: anywhere;
 }
+
+body[data-cms-page="scholars"] #hero {
+  min-height: clamp(210px, 34vh, 340px);
+}
+
+.scholar-jump {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.scholar-jump a {
+  padding: 8px 14px;
+  border: 1px solid var(--nav-accent);
+  border-radius: 5px;
+  background: var(--dark-teal);
+  color: #fff;
+}
+
+.scholar-jump a:hover {
+  background: var(--nav-accent);
+  color: var(--dark-teal);
+}
+
+#scholarspg {
+  background: var(--mist);
+}
+
+.scholar-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 252px), 1fr));
+  gap: 18px;
+}
+
+.scholar-grid-item {
+  display: flex;
+  min-width: 0;
+}
+
+.scholar-grid .icon-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  padding: 0 20px 20px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  text-align: left;
+  box-shadow: 0 4px 14px rgb(18 69 66 / 6%);
+}
+
+.scholar-grid .icon-box .icon {
+  justify-content: center;
+  width: calc(100% + 40px);
+  height: 195px;
+  margin: 0 -20px 18px;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(135deg, var(--mist), #f7faf7);
+}
+
+.scholar-grid .icon img {
+  object-fit: contain;
+  object-position: center;
+}
+
+.scholar-grid h3 {
+  margin: 0 0 8px;
+  color: var(--deep-teal);
+  font-size: clamp(1.15rem, 1.6vw, 1.35rem);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.scholar-grid .icon-box p {
+  margin-bottom: 18px;
+  font-size: 0.925rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.scholar-grid .linkedin {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: auto;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: var(--mist);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.scholar-grid .linkedin:is([href="#"], [href=""], :not([href])) {
+  display: none;
+}
+
+.scholar-grid .linkedin:hover {
+  background: var(--line);
+}
