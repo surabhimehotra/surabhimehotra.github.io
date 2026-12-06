@@ -1,0 +1,16 @@
+{
+  "name": "academic-portfolio",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "check": "node tools/check.mjs",
+    "dev": "vercel dev",
+    "build": "npm run check && node tools/prepare-build.mjs && npm --prefix studio run build && node tools/check-build.mjs"
+  },
+  "devDependencies": {
+    "parse5": "^7.3.0"
+  }
+}

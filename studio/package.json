@@ -1,0 +1,20 @@
+{
+  "name": "academic-portfolio-studio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "sanity dev",
+    "build": "sanity build",
+    "deploy": "sanity deploy",
+    "import": "sanity dataset import seed.ndjson"
+  },
+  "dependencies": {
+    "sanity": "^4.22.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "styled-components": "^6.1.15"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

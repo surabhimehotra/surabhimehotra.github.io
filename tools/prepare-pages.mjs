@@ -1,0 +1,40 @@
+import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
+
+const output = new URL('../dist/', import.meta.url);
+const contentApi = 'https://surabhimehrotra.vercel.app/api/content';
+const dataDirectory = new URL('content/', output);
+const pages = (await readdir(output)).filter(file => file.endsWith('.html'));
+await mkdir(dataDirectory, { recursive: true });
+
+async function readPublishedContent(slug) {
+  const endpoint = new URL(contentApi);
+  endpoint.searchParams.set('page', slug);
+
+  let failure;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const response = await fetch(endpoint, { signal: AbortSignal.timeout(12000) });
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      const page = await response.json();
+      if (!Array.isArray(page.sections)) throw new Error('Expected published sections');
+      return page;
+    } catch (error) {
+      failure = error;
+    }
+  }
+  throw new Error('Could not load published content for ' + slug, { cause: failure });
+}
+
+for (const file of pages) {
+  const slug = file.slice(0, -5);
+  const path = new URL(file, output);
+  const html = await readFile(path, 'utf8');
+  const standalone = html
+    .replace(/(data-cms-page="[^"]+")/, '$1 data-cms-api="content/' + slug + '.json"')
+    .replace(/\b(src|href)="\/assets\//g, '$1="assets/')
+    .replaceAll('href="/#contact"', 'href="index.html#contact"');
+  await writeFile(path, standalone);
+  await writeFile(new URL(slug + '.json', dataDirectory), JSON.stringify(await readPublishedContent(slug)));
+}
+
+await writeFile(new URL('.nojekyll', output), '');
