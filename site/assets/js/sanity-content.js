@@ -93,14 +93,24 @@
     renderEntries(page.entries);
   }
 
-  const slug = document.body.dataset.cmsPage;
+  async function readContent(url, options) {
+    const response = await fetch(url, options);
+    if (!response.ok) throw new Error('Content request failed');
+    const page = await response.json();
+    if (!Array.isArray(page.sections)) throw new Error('Content response is incomplete');
+    return page;
+  }
+
+  const { cmsPage: slug, cmsApi, cmsFallback } = document.body.dataset;
   if (slug) {
-    const snapshot = document.body.dataset.cmsApi;
-    const endpoint = new URL(snapshot || '/api/content', location.href);
-    if (!snapshot) endpoint.searchParams.set('page', slug);
-    fetch(endpoint)
-      .then(response => response.ok ? response.json() : null)
-      .then(page => { if (page) applyContent(page); })
+    const endpoint = new URL(cmsApi || '/api/content', location.href);
+    endpoint.searchParams.set('page', slug);
+    readContent(endpoint, { signal: AbortSignal.timeout(8000) })
+      .catch(error => {
+        if (!cmsFallback) throw error;
+        return readContent(cmsFallback);
+      })
+      .then(applyContent)
       .catch(() => { /* Keep the original portfolio visible during a content service outage. */ });
   }
 })();

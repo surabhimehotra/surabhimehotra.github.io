@@ -30,7 +30,7 @@ for (const file of pages) {
   const path = new URL(file, output);
   const html = await readFile(path, 'utf8');
   const standalone = html
-    .replace(/(data-cms-page="[^"]+")/, '$1 data-cms-api="content/' + slug + '.json"')
+    .replace(/(data-cms-page="[^"]+")/, '$1 data-cms-api="' + contentApi + '" data-cms-fallback="content/' + slug + '.json"')
     .replace(/\b(src|href)="\/assets\//g, '$1="assets/')
     .replaceAll('href="/#contact"', 'href="index.html#contact"');
   await writeFile(path, standalone);
