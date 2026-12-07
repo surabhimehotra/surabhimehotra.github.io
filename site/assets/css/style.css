@@ -232,7 +232,7 @@ h6 {
   border: 6px solid #749d98;
 }
 
-#header .profile h1 {
+#header .profile :is(h1, .profile-name) {
   font-size: 24px;
   margin: 0;
   padding: 0;
@@ -242,8 +242,8 @@ h6 {
   font-family: "Poppins", sans-serif;
 }
 
-#header .profile h1 a,
-#header .profile h1 a:hover {
+#header .profile :is(h1, .profile-name) a,
+#header .profile :is(h1, .profile-name) a:hover {
   color: rgb(232, 226, 226);
   text-decoration: none;
 }
@@ -1363,12 +1363,12 @@ a:focus-visible {
   transition: none;
 }
 
-#header .profile h1 {
+#header .profile :is(h1, .profile-name) {
   text-align: center;
   line-height: 1.25;
 }
 
-#header .profile h1 a {
+#header .profile :is(h1, .profile-name) a {
   color: #fff;
 }
 
@@ -1526,7 +1526,7 @@ body[data-cms-page="index"] #hero {
     margin: 0 auto 8px;
   }
 
-  #header .profile h1 {
+  #header .profile :is(h1, .profile-name) {
     font-size: 20px;
   }
 
