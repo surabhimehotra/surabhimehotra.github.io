@@ -1623,10 +1623,16 @@ body[data-cms-page="index"] #hero p {
   --bs-gutter-x: clamp(24px, 4vw, 56px);
 }
 
+#profile .profile-layout > * {
+  min-width: 0;
+}
+
 #profile .profile-layout img {
   display: block;
   width: 100%;
-  max-width: 240px;
+  max-width: min(100%, 240px);
+  height: auto;
+  border-radius: 10px;
   box-shadow: 0 0 0 5px #fff, 0 0 0 6px var(--line);
 }
 
