@@ -26,7 +26,13 @@ export async function writeSearchMetadata(output) {
           name: 'Dr. Surabhi Mehrotra',
           url: canonical,
           jobTitle: 'Assistant Professor',
-          worksFor: { '@type': 'CollegeOrUniversity', name: 'MANIT Bhopal' },
+          worksFor: {
+            '@type': 'CollegeOrUniversity',
+            name: 'Maulana Azad National Institute of Technology, Bhopal',
+            alternateName: 'MANIT Bhopal',
+            url: 'https://www.manit.ac.in/'
+          },
+          knowsAbout: ['Urban climate', 'Spatial informatics', 'Climate-sensitive planning', 'Wetland management'],
           sameAs: [
             'https://www.manit.ac.in/content/prof-surabhi-mehrotra',
             'https://orcid.org/0000-0002-6301-6603',
