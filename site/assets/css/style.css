@@ -2119,7 +2119,7 @@ body[data-cms-page="index"] #hero::before {
   background: radial-gradient(ellipse at 100% 10%, #374c70, transparent 70%);
 }
 
-#hero .hero-portrait {
+#hero .hero-portrait-frame {
   position: relative;
   z-index: 2;
   width: 100%;
@@ -2127,8 +2127,7 @@ body[data-cms-page="index"] #hero::before {
   max-height: 430px;
   justify-self: center;
   aspect-ratio: 4 / 5;
-  object-fit: cover;
-  object-position: center 38%;
+  overflow: hidden;
   border: 1px solid var(--accent);
   border-radius: 44% 44% 8px 8px / 26% 26% 8px 8px;
 }
@@ -2172,7 +2171,7 @@ body:not([data-cms-page="index"]) #hero .hero-container {
     padding: 34px clamp(18px, 6vw, 52px);
   }
 
-  #hero .hero-portrait {
+  #hero .hero-portrait-frame {
     width: min(66%, 290px);
     justify-self: start;
   }
@@ -2232,7 +2231,7 @@ body[data-cms-page="index"] #hero p {
   line-height: 1.55;
 }
 
-#hero .hero-portrait {
+#hero .hero-portrait-frame {
   max-width: 410px;
   max-height: 500px;
   border: 0;
@@ -2283,7 +2282,7 @@ body:not([data-cms-page="index"]) #hero {
     padding: 34px clamp(18px, 6vw, 52px);
   }
 
-  #hero .hero-portrait {
+  #hero .hero-portrait-frame {
     width: min(76%, 320px);
   }
 }
@@ -2316,7 +2315,7 @@ body[data-cms-page="index"] #hero {
   background: linear-gradient(110deg, var(--paper) 2%, var(--mist) 56%, #e9e1f2);
 }
 
-body[data-cms-page="index"] #hero .hero-portrait {
+body[data-cms-page="index"] #hero .hero-portrait-frame {
   box-shadow: 10px 10px 0 var(--accent), 0 18px 46px rgb(48 42 64 / 15%);
 }
 
@@ -2352,11 +2351,21 @@ body[data-cms-page="index"] #hero .hero-portrait {
 }
 
 @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
-  body[data-cms-page="index"] #hero .hero-portrait {
+  body[data-cms-page="index"] #hero .hero-portrait-frame {
     transition: transform 200ms ease-out;
   }
 
-  body[data-cms-page="index"] #hero .hero-portrait:hover {
+  body[data-cms-page="index"] #hero .hero-portrait-frame:hover {
     transform: translateY(-4px);
   }
+}
+
+#hero .hero-portrait-frame .hero-portrait {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 38%;
+  transform: scale(1.08);
+  transform-origin: center bottom;
 }
