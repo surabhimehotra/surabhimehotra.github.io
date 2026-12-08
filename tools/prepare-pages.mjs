@@ -29,7 +29,10 @@ for (const file of pages) {
   const slug = file.slice(0, -5);
   const path = new URL(file, output);
   const html = await readFile(path, 'utf8');
+  const liveContentUrl = new URL(contentApi);
+  liveContentUrl.searchParams.set('page', slug);
   const standalone = html
+    .replace(/<head>/i, head => head + '\n  <link rel="preload" as="fetch" crossorigin="anonymous" href="' + liveContentUrl.href + '">')
     .replace(/(data-cms-page="[^"]+")/, '$1 data-cms-api="' + contentApi + '" data-cms-fallback="content/' + slug + '.json"')
     .replace(/\b(src|href)="\/assets\//g, '$1="assets/')
     .replaceAll('href="/#contact"', 'href="index.html#contact"');
