@@ -2138,12 +2138,14 @@ body[data-cms-page="index"] #hero h1 {
   font-size: clamp(38px, 5.7vw, 88px);
 }
 
-body[data-cms-page="index"] #profile .content {
-  max-width: 920px;
+body[data-cms-page="index"] #main #profile > .container {
+  max-width: 960px;
+  padding-inline: clamp(16px, 3vw, 32px);
 }
 
 body[data-cms-page="index"] #profile .content p {
-  max-width: 77ch;
+  max-width: none;
+  line-height: 1.7;
 }
 
 body:not([data-cms-page="index"]) #hero {
