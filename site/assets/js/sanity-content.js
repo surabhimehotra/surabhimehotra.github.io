@@ -71,7 +71,8 @@
       const field = fields.get(element.dataset.cmsImage);
       const value = safeUrl(field?.photo || field?.value, ['https:', 'http:']);
       if (value && element.getAttribute('src') !== value) element.setAttribute('src', value);
-      if (typeof field?.alt === 'string' && element.alt !== field.alt) element.alt = field.alt;
+      const alt = field?.alt;
+      if (typeof alt === 'string' && alt.trim() && element.alt !== alt) element.alt = alt;
     });
 
     document.querySelectorAll('[data-cms-url]').forEach(element => {
