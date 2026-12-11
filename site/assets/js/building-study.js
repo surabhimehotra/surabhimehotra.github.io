@@ -225,8 +225,7 @@
     event.preventDefault();
     rotate(rotation + (event.key === 'ArrowLeft' ? -1 : 1) * Math.PI / 12);
   });
-  button.addEventListener('click', event => {
-    if (event.detail && moved) return;
+  function replay() {
     if (reduced.matches) {
       rotate(rotation + Math.PI / 4);
       return;
@@ -234,6 +233,15 @@
     rotation = 0;
     elapsed = 0;
     sync();
+  }
+  button.addEventListener('pointerup', event => {
+    if (event.pointerType === 'touch' && drag?.id === event.pointerId && !moved) {
+      replay();
+    }
+  });
+  button.addEventListener('click', event => {
+    if (event.pointerType === 'touch' || event.sourceCapabilities?.firesTouchEvents) return;
+    if (!event.detail || !moved) replay();
   });
   document.addEventListener('visibilitychange', sync);
   reduced.addEventListener('change', sync);
