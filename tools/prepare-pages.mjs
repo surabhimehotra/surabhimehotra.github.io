@@ -29,15 +29,20 @@ for (const file of pages) {
   const slug = file.slice(0, -5);
   const path = new URL(file, output);
   const html = await readFile(path, 'utf8');
+  const usesSanity = /<script\b[^>]*\bsrc="\/?assets\/js\/sanity-content\.js"/i.test(html);
   const liveContentUrl = new URL(contentApi);
   liveContentUrl.searchParams.set('page', slug);
-  const standalone = html
-    .replace(/<head>/i, head => head + '\n  <link rel="preload" as="fetch" crossorigin="anonymous" href="' + liveContentUrl.href + '">')
-    .replace(/(data-cms-page="[^"]+")/, '$1 data-cms-api="' + contentApi + '" data-cms-fallback="content/' + slug + '.json"')
+  const portable = html
     .replace(/\b(src|href)="\/assets\//g, '$1="assets/')
     .replaceAll('href="/#contact"', 'href="index.html#contact"');
+  const standalone = usesSanity ? portable
+    .replace(/<head>/i, head => head + '\n  <link rel="preload" as="fetch" crossorigin="anonymous" href="' + liveContentUrl.href + '">')
+    .replace(/(data-cms-page="[^"]+")/, '$1 data-cms-api="' + contentApi + '" data-cms-fallback="content/' + slug + '.json"')
+    : portable;
   await writeFile(path, standalone);
-  await writeFile(new URL(slug + '.json', dataDirectory), JSON.stringify(await readPublishedContent(slug)));
+  if (usesSanity) {
+    await writeFile(new URL(slug + '.json', dataDirectory), JSON.stringify(await readPublishedContent(slug)));
+  }
 }
 
 await writeFile(new URL('.nojekyll', output), '');
