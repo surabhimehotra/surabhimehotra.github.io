@@ -5,6 +5,10 @@
     if (typeof value !== 'string' || !value.trim()) return null;
     try {
       const url = new URL(value, location.href);
+      if (document.body.dataset.cmsFallback && protocols.includes(url.protocol) &&
+          url.origin === location.origin && url.pathname === '/index.html') {
+        return '/' + url.search + url.hash;
+      }
       return protocols.includes(url.protocol) ? value : null;
     } catch {
       return null;

@@ -34,7 +34,7 @@ for (const file of pages) {
   liveContentUrl.searchParams.set('page', slug);
   const portable = html
     .replace(/\b(src|href)="\/assets\//g, '$1="assets/')
-    .replaceAll('href="/#contact"', 'href="index.html#contact"');
+    .replace(/\bhref="(?:\/|\.\/)?index\.html(?=[#"])/g, 'href="/');
   const standalone = usesSanity ? portable
     .replace(/<head>/i, head => head + '\n  <link rel="preload" as="fetch" crossorigin="anonymous" href="' + liveContentUrl.href + '">')
     .replace(/(data-cms-page="[^"]+")/, '$1 data-cms-api="' + contentApi + '" data-cms-fallback="content/' + slug + '.json"')
